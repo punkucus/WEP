@@ -1,145 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apotek Sehat Utama - Solusi Kesehatan Anda</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apotek Sehat Utama - Solusi Kesehatan Anda</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Apotek Sehat Utama</h1>
+      <nav aria-label="Main navigation">
+        <button class="nav-toggle" id="open-dashboard">Dashboard</button>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo"><i class="fa-solid fa-house-medical"></i> SehatUtama</a>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#profil">Profil</a></li>
-                <li><a href="#produk">Informasi Obat</a></li>
-                <li><a href="#dashboard" class="btn-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header id="home" class="hero-section">
-        <div class="hero-content">
-            <h1>Mitra Terpercaya untuk Hidup Lebih Sehat</h1>
-            <p>Menyediakan pusat informasi obat-obatan asli, edukasi suplemen berkualitas, dan layanan konsultasi farmasi prima langsung untuk Anda.</p>
-            <a href="#produk" class="btn-primary">Cari Informasi Obat</a>
-        </div>
-    </header>
-
-    <section id="profil" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Profil Perusahaan</h2>
-                <p>Mengenal lebih dekat komitmen dan dedikasi kami</p>
-            </div>
-            <div class="profil-single-content">
-                <h3>Tentang Apotek Sehat Utama</h3>
-                <p>Didirikan pada tahun 2015, Apotek Sehat Utama telah berkembang menjadi jaringan penyedia layanan kesehatan dan informasi obat-obatan terpercaya. Kami berkomitmen untuk memastikan aksesibilitas edukasi obat-obatan esensial dan produk kesehatan bagi masyarakat.</p>
-                <p>Dengan standar operasional farmasi yang ketat dan apoteker yang tersertifikasi, kami menjamin bahwa setiap informasi medis yang kami sajikan akurat, aman, dan dapat dipertanggungjawabkan.</p>
-                <div class="visi-misi">
-                    <h4>Visi Kami</h4>
-                    <p>Menjadi pusat informasi dan layanan kefarmasian pilihan utama masyarakat yang mengintegrasikan layanan konvensional dan digital demi kesehatan bangsa.</p>
-                </div>
-            </div>
-        </div>
+  <main class="container">
+    <section class="hero">
+      <h2>Solusi Kesehatan Anda</h2>
+      <p>Temukan obat, vitamin, dan alat kesehatan dengan mudah.</p>
     </section>
 
-    <section id="produk" class="section-padding bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>Katalog Informasi Obat</h2>
-                <p>Silakan pilih kategori untuk melihat detail, jenis, dan kegunaan obat</p>
-            </div>
-            
-            <div class="filter-container">
-                <button class="btn-filter active" onclick="filterProduk('semua')">Semua</button>
-                <button class="btn-filter" onclick="filterProduk('obat')">Obat Bebas</button>
-                <button class="btn-filter" onclick="filterProduk('vitamin')">Vitamin & Suplemen</button>
-                <button class="btn-filter" onclick="filterProduk('alkes')">Alat Kesehatan</button>
-            </div>
+    <section class="catalog">
+      <h3>Katalog Informasi Obat</h3>
+      <div class="filters" role="toolbar" aria-label="Filter produk">
+        <button class="btn-filter active" data-kategori="all" aria-pressed="true">Semua</button>
+        <button class="btn-filter" data-kategori="obat">Obat Bebas</button>
+        <button class="btn-filter" data-kategori="vitamin">Vitamin & Suplemen</button>
+        <button class="btn-filter" data-kategori="alat">Alat Kesehatan</button>
+      </div>
 
-            <div class="produk-grid">
-                <div class="produk-card" data-kategori="vitamin">
-                    <div class="produk-badge">Suplemen</div>
-                    <div class="produk-image">
-                        <img src="poto/vitamin.avif" alt="Vitamin C">
-                    </div>
-                    <div class="produk-info">
-                        <h3>Vitamin C 1000mg</h3>
-                        <div class="produk-meta"><strong>Jenis:</strong> Kaplet Salut Selaput</div>
-                        <p class="deskripsi">Membantu menjaga daya tahan tubuh, membantu proses pemulihan, serta berperan sebagai antioksidan untuk menangkal radikal bebas dan menjaga kesehatan kulit sehari-hari.</p>
-                    </div>
-                </div>
-                <div class="produk-card" data-kategori="obat">
-                    <div class="produk-badge">Obat Bebas</div>
-                    <div class="produk-image">
-                        <img src="poto/obat.avif" alt="Paracetamol">
-                    </div>
-                    <div class="produk-info">
-                        <h3>Paracetamol 500mg</h3>
-                        <div class="produk-meta"><strong>Jenis:</strong> Tablet</div>
-                        <p class="deskripsi">Digunakan untuk meredakan gejala demam serta meringankan rasa sakit atau nyeri ringan sampai sedang seperti sakit kepala, sakit gigi, dan nyeri otot.</p>
-                    </div>
-                </div>
-                <div class="produk-card" data-kategori="alkes">
-                    <div class="produk-badge">Alkes</div>
-                    <div class="produk-image">
-                        <img src="poto/tensimeter.jpg" alt="Tensimeter">
-                    </div>
-                    <div class="produk-info">
-                        <h3>Tensimeter Digital</h3>
-                        <div class="produk-meta"><strong>Jenis:</strong> Alat Kesehatan Mandiri</div>
-                        <p class="deskripsi">Alat medis penunjang kesehatan yang digunakan untuk mengukur tekanan darah sistolik dan diastolik secara otomatis, praktis, serta akurat untuk pemantauan mandiri di rumah.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div id="produk-grid" class="produk-grid" aria-live="polite"></div>
     </section>
 
-    <section id="dashboard" class="section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Dashboard Internal Apotek</h2>
-                <p>Sistem input data informasi obat baru ke dalam sistem portal edukasi</p>
-            </div>
-            
-            <div class="dashboard-wrapper">
-                <aside class="dash-sidebar">
-                    <ul>
-                        <li><a href="#" class="active"><i class="fa-solid fa-pen-to-square"></i> Input Informasi</a></li>
-                    </ul>
-                </aside>
+    <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
+      <h3 id="dashboard-title">Dashboard Internal</h3>
 
-                <main class="dash-content">
-                    <div class="dash-table-section">
-                        <h3>Tambah Data Informasi Obat Baru</h3>
-                        <form id="form-obat" class="form-input">
-                            <input type="text" id="nama-obat" placeholder="Nama Obat / Alat" required>
-                            <div class="form-row-double">
-                                <select id="kat-obat">
-                                    <option value="obat">Obat Bebas</option>
-                                    <option value="vitamin">Vitamin</option>
-                                    <option value="alkes">Alat Kesehatan</option>
-                                </select>
-                                <input type="text" id="jenis-obat" placeholder="Jenis (Contoh: Tablet, Sirup, Kapsul)" required>
-                            </div>
-                            <input type="url" id="gambar-obat" placeholder="URL Link Gambar Obat (Contoh: https://...)" required>
-                            <textarea id="deskripsi-obat" placeholder="Masukkan deskripsi lengkap produk, indikasi umum, atau kegunaan obat..." rows="3" required></textarea>
-                            <button type="submit" class="btn-submit">Simpan & Tayangkan</button>
-                        </form>
-                    </div>
-                </main>
-            </div>
+      <form id="form-obat" class="form-obat" novalidate>
+        <div class="form-row">
+          <label for="nama">Nama Produk</label>
+          <input id="nama" name="nama" required />
+          <span class="error" id="err-nama" aria-live="polite"></span>
         </div>
+
+        <div class="form-row">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori" required>
+            <option value="">Pilih kategori</option>
+            <option value="obat">Obat Bebas</option>
+            <option value="vitamin">Vitamin & Suplemen</option>
+            <option value="alat">Alat Kesehatan</option>
+          </select>
+          <span class="error" id="err-kategori" aria-live="polite"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="tipe">Tipe</label>
+          <input id="tipe" name="tipe" />
+        </div>
+
+        <div class="form-row">
+          <label for="gambar">URL Gambar</label>
+          <input id="gambar" name="gambar" placeholder="https://..." />
+        </div>
+
+        <div class="form-row">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi" rows="3"></textarea>
+        </div>
+
+        <input type="hidden" id="editingId" value="" />
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Tambah Produk</button>
+          <button type="button" id="reset-btn">Reset</button>
+        </div>
+      </form>
     </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2026 Apotek Sehat Utama. Seluruh Hak Cipta Dilindungi.</p>
-    </footer>
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Apotek Sehat Utama</small>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
